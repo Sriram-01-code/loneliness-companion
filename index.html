@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loneliness Companion</title>
+    <meta name="description" content="A privacy-first app to help build meaningful habits and reduce loneliness">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16x16.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Dexie.js for IndexedDB -->
+    <script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+</head>
+<body>
+    <!-- Install Banner -->
+    <div id="install-banner" class="install-banner hidden">
+        <div class="install-content">
+            <span>Install this app for a better experience</span>
+            <button id="install-btn" class="install-button">Install</button>
+            <button id="close-install-btn" class="close-install">×</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="app-title">🤝 Loneliness Companion</h1>
+            <div class="header-actions">
+                <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙️</button>
+                <button id="export-btn" class="icon-btn" aria-label="Export Data">💾</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-tab" data-tab="activities">Activities</button>
+            <button class="nav-tab" data-tab="mood">Mood</button>
+            <button class="nav-tab" data-tab="memories">Memories</button>
+            <button class="nav-tab" data-tab="support">Support</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>📊 Today's Progress</h3>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="streak-count">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="activities-today">0</span>
+                                <span class="stat-label">Activities</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="mood-today">-</span>
+                                <span class="stat-label">Mood</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎯 Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button id="log-mood-btn" class="action-btn">Log Mood</button>
+                            <button id="add-activity-btn" class="action-btn">Add Activity</button>
+                            <button id="memory-btn" class="action-btn">Add Memory</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📈 Weekly Overview</h3>
+                        <div id="weekly-chart" class="chart-container">
+                            <p>Loading weekly data...</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>💭 Recent Memories</h3>
+                        <div id="recent-memories" class="memories-list">
+                            <p>No memories yet. Start adding some!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities Tab -->
+            <div id="activities-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Activity Tracking</h2>
+                    <button id="add-activity-modal-btn" class="primary-btn">+ Add Activity</button>
+                </div>
+                
+                <div class="activities-grid">
+                    <div class="activity-card" data-activity="exercise">
+                        <div class="activity-icon">🏃</div>
+                        <h3>Exercise</h3>
+                        <p>Physical activity for 30 minutes</p>
+                        <button class="complete-btn" data-activity="exercise">Mark Complete</button>
+                    </div>
+                    
+                    <div class="activity-card" data-activity="social">
+                        <div class="activity-icon">👥</div>
+                        <h3>Social Connection</h3>
+                        <p>Connect with someone today</p>
+                        <button class="complete-btn" data-activity="social">Mark Complete</button>
+                    </div>
+                    
+                    <div class="activity-card" data-activity="mindfulness">
+                        <div class="activity-icon">🧘</div>
+                        <h3>Mindfulness</h3>
+                        <p>10 minutes of meditation</p>
+                        <button class="complete-btn" data-activity="mindfulness">Mark Complete</button>
+                    </div>
+                    
+                    <div class="activity-card" data-activity="hobby">
+                        <div class="activity-icon">🎨</div>
+                        <h3>Hobby Time</h3>
+                        <p>Engage in a favorite activity</p>
+                        <button class="complete-btn" data-activity="hobby">Mark Complete</button>
+                    </div>
+                </div>
+
+                <div class="activity-history">
+                    <h3>Activity History</h3>
+                    <div id="activity-list" class="history-list">
+                        <p>No activities completed yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mood Tab -->
+            <div id="mood-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Mood Tracking</h2>
+                </div>
+                
+                <div class="mood-logger">
+                    <h3>How are you feeling today?</h3>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="1">😢</button>
+                        <button class="mood-btn" data-mood="2">😔</button>
+                        <button class="mood-btn" data-mood="3">😐</button>
+                        <button class="mood-btn" data-mood="4">🙂</button>
+                        <button class="mood-btn" data-mood="5">😊</button>
+                    </div>
+                    <textarea id="mood-note" placeholder="Add a note about your day (optional)"></textarea>
+                    <button id="save-mood-btn" class="primary-btn">Save Mood</button>
+                </div>
+
+                <div class="mood-history">
+                    <h3>Mood History</h3>
+                    <div id="mood-chart" class="chart-container">
+                        <p>Loading mood data...</p>
+                    </div>
+                    <div id="mood-list" class="history-list">
+                        <p>No mood entries yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memories Tab -->
+            <div id="memories-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Memory Wall</h2>
+                    <button id="add-memory-modal-btn" class="primary-btn">+ Add Memory</button>
+                </div>
+                
+                <div id="memories-grid" class="memories-grid">
+                    <div class="memory-placeholder">
+                        <p>No memories yet. Add your first positive memory!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Tab -->
+            <div id="support-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Crisis Support</h2>
+                </div>
+                
+                <div class="support-grid">
+                    <div class="support-card urgent">
+                        <h3>🆘 Emergency Support</h3>
+                        <p>If you're in immediate crisis, please reach out:</p>
+                        <div class="helpline-list">
+                            <a href="tel:9152987821" class="helpline-btn">
+                                <span class="helpline-name">iCall (Tata Institute)</span>
+                                <span class="helpline-number">9152987821</span>
+                            </a>
+                            <a href="tel:18602662345" class="helpline-btn">
+                                <span class="helpline-name">Vandrevala Foundation</span>
+                                <span class="helpline-number">18602662345</span>
+                            </a>
+                            <a href="tel:04612345678" class="helpline-btn">
+                                <span class="helpline-name">Chennai Mental Health</span>
+                                <span class="helpline-number">04612345678</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="support-card">
+                        <h3>🌱 Self-Help Resources</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Breathing Exercise</h4>
+                                <p>4-7-8 breathing technique for anxiety</p>
+                                <button class="resource-btn" data-resource="breathing">Start Exercise</button>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Grounding Technique</h4>
+                                <p>5-4-3-2-1 grounding method</p>
+                                <button class="resource-btn" data-resource="grounding">Start Exercise</button>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Positive Affirmations</h4>
+                                <p>Daily affirmations for self-worth</p>
+                                <button class="resource-btn" data-resource="affirmations">View Affirmations</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Add Activity Modal -->
+        <div id="activity-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Add Custom Activity</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="activity-name" placeholder="Activity name">
+                <textarea id="activity-description" placeholder="Description"></textarea>
+                <select id="activity-category">
+                    <option value="exercise">Exercise</option>
+                    <option value="social">Social</option>
+                    <option value="mindfulness">Mindfulness</option>
+                    <option value="hobby">Hobby</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn cancel-btn">Cancel</button>
+                <button class="primary-btn save-activity-btn">Save Activity</button>
+            </div>
+        </div>
+
+        <!-- Add Memory Modal -->
+        <div id="memory-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Add Memory</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="memory-title" placeholder="Memory title">
+                <textarea id="memory-content" placeholder="Describe this positive memory"></textarea>
+                <div class="memory-tags">
+                    <label>Tags:</label>
+                    <div class="tag-options">
+                        <label><input type="checkbox" value="achievement"> Achievement</label>
+                        <label><input type="checkbox" value="social"> Social</label>
+                        <label><input type="checkbox" value="gratitude"> Gratitude</label>
+                        <label><input type="checkbox" value="joy"> Joy</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn cancel-btn">Cancel</button>
+                <button class="primary-btn save-memory-btn">Save Memory</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h4>Notifications</h4>
+                    <label>
+                        <input type="checkbox" id="notifications-enabled"> Enable notifications
+                    </label>
+                    <div class="setting-item">
+                        <label>Reminder frequency:</label>
+                        <select id="reminder-frequency">
+                            <option value="6">Every 6 hours</option>
+                            <option value="12">Every 12 hours</option>
+                            <option value="24">Every 24 hours</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Quiet hours:</label>
+                        <div class="time-range">
+                            <input type="time" id="quiet-start">
+                            <span>to</span>
+                            <input type="time" id="quiet-end">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4>Data Management</h4>
+                    <button id="export-data-btn" class="secondary-btn">Export Data</button>
+                    <button id="import-data-btn" class="secondary-btn">Import Data</button>
+                    <button id="clear-data-btn" class="danger-btn">Clear All Data</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn save-settings-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="import-file" accept=".json" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
