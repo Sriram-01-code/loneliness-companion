@@ -101,61 +101,111 @@
             </div>
 
             <!-- Activities Tab -->
-            <div id="activities-tab" class="tab-content">
+            <div id="activities" class="tab-content">
                 <div class="section-header">
                     <h2>🚀 Daily Power-Ups</h2>
-                    <button id="add-activity-modal-btn" class="primary-btn">+ Add Power-Up</button>
+                    <div class="header-actions">
+                        <button id="add-activity-modal-btn" class="primary-btn">+ Add Power-Up</button>
+                        <button id="ai-coach-btn" class="secondary-btn">🤖 AI Coach</button>
+                    </div>
                 </div>
                 
+                <!-- Personalized Recommendations -->
+                <div class="card recommendations-card">
+                    <h3>🎯 Today's Personalized Recommendations</h3>
+                    <div id="recommendations-list" class="recommendations-grid">
+                        <p>Loading your personalized recommendations...</p>
+                    </div>
+                </div>
+
                 <div class="activities-grid">
                     <div class="activity-card" data-activity="morning-routine">
-                        <div class="activity-icon">�</div>
+                        <div class="activity-icon">🌅</div>
                         <h3>Morning Power-Up</h3>
                         <p>Start your day with intention and energy</p>
-                        <button class="complete-btn" data-activity="morning-routine">Complete ✅</button>
+                        <button class="start-btn" data-activity="morning-routine">Start Routine ⏰</button>
                     </div>
-                    
                     <div class="activity-card" data-activity="connection">
                         <div class="activity-icon">🤝</div>
                         <h3>Connect & Share</h3>
                         <p>Reach out to someone meaningful today</p>
-                        <button class="complete-btn" data-activity="connection">Complete ✅</button>
+                        <button class="start-btn" data-activity="connection">Start Connection 💬</button>
                     </div>
-                    
-                    <div class="activity-card" data-activity="move-body">
-                        <div class="activity-icon">�</div>
-                        <h3>Move Your Body</h3>
-                        <p>30 minutes of physical activity</p>
-                        <button class="complete-btn" data-activity="move-body">Complete ✅</button>
+                    <div class="activity-card" data-activity="gym-workout">
+                        <div class="activity-icon">💪</div>
+                        <h3>Gym Workout</h3>
+                        <p>Complete your fitness routine with guided exercises</p>
+                        <button class="start-btn" data-activity="gym-workout">Start Workout 🏋️</button>
                     </div>
-                    
                     <div class="activity-card" data-activity="learn-grow">
                         <div class="activity-icon">🧠</div>
                         <h3>Learn & Grow</h3>
-                        <p>15 minutes of learning or skill-building</p>
-                        <button class="complete-btn" data-activity="learn-grow">Complete ✅</button>
+                        <p>15 minutes of skill-building or learning</p>
+                        <button class="start-btn" data-activity="learn-grow">Start Learning 📚</button>
                     </div>
-                    
                     <div class="activity-card" data-activity="mindfulness">
                         <div class="activity-icon">🧘</div>
                         <h3>Mindful Moment</h3>
-                        <p>5 minutes of meditation or reflection</p>
-                        <button class="complete-btn" data-activity="mindfulness">Complete ✅</button>
+                        <p>5 minutes of guided meditation or reflection</p>
+                        <button class="start-btn" data-activity="mindfulness">Start Meditation 🧘</button>
                     </div>
-                    
                     <div class="activity-card" data-activity="gratitude">
                         <div class="activity-icon">🙏</div>
                         <h3>Gratitude Practice</h3>
-                        <p>Write down 3 things you're grateful for</p>
-                        <button class="complete-btn" data-activity="gratitude">Complete ✅</button>
+                        <p>Write down 3 things you're grateful for today</p>
+                        <button class="start-btn" data-activity="gratitude">Start Practice 📝</button>
+                    </div>
+                    <div class="activity-card" data-activity="healthy-meal">
+                        <div class="activity-icon">🥗</div>
+                        <h3>Healthy Meal Prep</h3>
+                        <p>Prepare and enjoy a nutritious meal</p>
+                        <button class="start-btn" data-activity="healthy-meal">Start Cooking 🍳</button>
+                    </div>
+                    <div class="activity-card" data-activity="reading">
+                        <div class="activity-icon">📖</div>
+                        <h3>Daily Reading</h3>
+                        <p>Read 10 pages of your current book</p>
+                        <button class="start-btn" data-activity="reading">Start Reading 📚</button>
+                    </div>
+                    <div class="activity-card" data-activity="walk">
+                        <div class="activity-icon">🚶</div>
+                        <h3>Daily Walk</h3>
+                        <p>30 minutes of fresh air and movement</p>
+                        <button class="start-btn" data-activity="walk">Start Walking 🚶</button>
+                    </div>
+                    <div class="activity-card" data-activity="creative-project">
+                        <div class="activity-icon">🎨</div>
+                        <h3>Creative Project</h3>
+                        <p>Work on your creative passion project</p>
+                        <button class="start-btn" data-activity="creative-project">Start Creating 🎨</button>
+                    </div>
+                    <div class="activity-card" data-activity="skill-practice">
+                        <div class="activity-icon">🎯</div>
+                        <h3>Skill Practice</h3>
+                        <p>Practice a specific skill for 30 minutes</p>
+                        <button class="start-btn" data-activity="skill-practice">Start Practice 🎯</button>
+                    </div>
+                    <div class="activity-card" data-activity="social-media-detox">
+                        <div class="activity-icon">📵</div>
+                        <h3>Social Media Detox</h3>
+                        <p>2 hours without social media</p>
+                        <button class="start-btn" data-activity="social-media-detox">Start Detox 📵</button>
                     </div>
                 </div>
 
-                <div class="activity-history">
-                    <h3>Activity History</h3>
-                    <div id="activity-list" class="history-list">
-                        <p>No activities completed yet.</p>
+                <!-- Achievement Showcase -->
+                <div class="card achievements-card">
+                    <h3>🏆 Recent Achievements</h3>
+                    <div id="achievements-list" class="achievements-grid">
+                        <p>Complete activities to unlock achievements!</p>
                     </div>
+                </div>
+            </div>
+
+            <div class="activity-history">
+                <h3>Activity History</h3>
+                <div id="activity-list" class="history-list">
+                    <p>No activities completed yet.</p>
                 </div>
             </div>
 
@@ -260,8 +310,51 @@
 
     <!-- Modals -->
     <div id="modal-overlay" class="modal-overlay hidden">
-        <!-- Progress Modal -->
-        <div id="progress-modal" class="modal hidden">
+        <!-- AI Coach Modal -->
+        <div id="ai-coach-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>🤖 Your Personal AI Coach</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-coach-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="ai-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your personal AI coach. I can help you with:</p>
+                                <ul>
+                                    <li>🎯 Personalized activity recommendations</li>
+                                    <li>💪 Custom workout plans</li>
+                                    <li>🧘 Mindfulness exercises</li>
+                                    <li>📚 Learning strategies</li>
+                                    <li>🥗 Nutrition advice</li>
+                                    <li>🎨 Creative project ideas</li>
+                                </ul>
+                                <p>What would you like help with today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" data-action="workout">💪 Workout Plan</button>
+                            <button class="quick-action-btn" data-action="mindfulness">🧘 Mindfulness</button>
+                            <button class="quick-action-btn" data-action="learning">📚 Learning</button>
+                            <button class="quick-action-btn" data-action="nutrition">🥗 Nutrition</button>
+                            <button class="quick-action-btn" data-action="creativity">🎨 Creativity</button>
+                            <button class="quick-action-btn" data-action="motivation">🔥 Motivation</button>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="Ask me anything about your personal growth journey...">
+                            <button id="send-chat-btn" class="primary-btn">📤 Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn close-modal">Close</button>
+            </div>
+        </div>
             <div class="modal-header">
                 <h3>📊 Friend's Progress Dashboard</h3>
                 <button class="close-modal">×</button>
@@ -471,8 +564,10 @@
     <input type="file" id="import-file" accept=".json" style="display: none;">
 
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3/dist/dexie.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/notifications.js"></script>
+    <script src="js/ai-coach.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/app.js"></script>
 </body>
