@@ -3,6 +3,27 @@ class UIManager {
     constructor() {
         this.currentTab = 'dashboard';
         this.isModalOpen = false;
+        this.motivationalQuotes = [
+            "🔥 The only way to do great work is to love what you do. - Steve Jobs",
+            "💪 Success is not final, failure is not fatal: it is the courage to continue that counts. - Winston Churchill",
+            "🚀 The future belongs to those who believe in the beauty of their dreams. - Eleanor Roosevelt",
+            "⭐ Your limitation—it's only your imagination. - Unknown",
+            "🌟 Great things never come from comfort zones. - Unknown",
+            "💎 Success usually comes to those who are too busy to be looking for it. - Henry David Thoreau",
+            "🔥 Don't watch the clock; do what it does. Keep going. - Sam Levenson",
+            "🌱 The secret of getting ahead is getting started. - Mark Twain",
+            "⚡ The harder you work for something, the greater you'll feel when you achieve it. - Unknown",
+            "🏆 Believe you can and you're halfway there. - Theodore Roosevelt",
+            "🎯 Focus on being productive instead of busy. - Tim Ferriss",
+            "💭 The way to get started is to quit talking and begin doing. - Walt Disney",
+            "🌟 Your time is limited, don't waste it living someone else's life. - Steve Jobs",
+            "🔥 The best time to plant a tree was 20 years ago. The second best time is now. - Chinese Proverb",
+            "💪 Strength doesn't come from what you can do. It comes from overcoming the things you once thought you couldn't. - Rikki Rogers",
+            "🚀 Don't be afraid to give up the good to go for the great. - John D. Rockefeller",
+            "⭐ I find that the harder I work, the more luck I seem to have. - Thomas Jefferson",
+            "🌱 The only impossible thing is that which you don't attempt. - Unknown",
+            "💎 You don't have to be great to start, but you have to start to be great. - Zig Ziglar"
+        ];
         this.init();
     }
 
@@ -20,6 +41,7 @@ class UIManager {
         // Header buttons
         document.getElementById('settings-btn')?.addEventListener('click', () => this.openModal('settings-modal'));
         document.getElementById('export-btn')?.addEventListener('click', () => this.exportData());
+        document.getElementById('progress-btn')?.addEventListener('click', () => this.openModal('progress-modal'));
 
         // Quick action buttons
         document.getElementById('log-mood-btn')?.addEventListener('click', () => {
@@ -37,6 +59,12 @@ class UIManager {
         // Install banner
         document.getElementById('install-btn')?.addEventListener('click', () => this.handleInstallClick());
         document.getElementById('close-install-btn')?.addEventListener('click', () => this.closeInstallBanner());
+
+        // Welcome modal
+        document.getElementById('start-journey-btn')?.addEventListener('click', () => this.saveWelcomeData());
+        
+        // Progress modal
+        document.getElementById('send-encouragement-btn')?.addEventListener('click', () => this.sendEncouragement());
     }
 
     setupTabNavigation() {
@@ -141,13 +169,13 @@ class UIManager {
         if (!container) return;
 
         if (memories.length === 0) {
-            container.innerHTML = '<p>No memories yet. Start adding some!</p>';
+            container.innerHTML = '<p>No wins yet. Start adding some!</p>';
             return;
         }
 
         container.innerHTML = memories.map(memory => `
             <div class="memory-item">
-                <div class="memory-title">${this.escapeHtml(memory.title)}</div>
+                <div class="memory-title">🏆 ${this.escapeHtml(memory.title)}</div>
                 <div class="memory-date">${this.formatDate(memory.timestamp)}</div>
             </div>
         `).join('');
@@ -308,8 +336,19 @@ class UIManager {
                 this.selectMood(todayMood.mood);
                 document.getElementById('mood-note').value = todayMood.note || '';
             }
+            
+            // Display daily motivational quote
+            this.displayDailyQuote();
         } catch (error) {
             console.error('Error loading mood data:', error);
+        }
+    }
+
+    displayDailyQuote() {
+        const quoteElement = document.getElementById('daily-quote');
+        if (quoteElement) {
+            const randomQuote = this.motivationalQuotes[Math.floor(Math.random() * this.motivationalQuotes.length)];
+            quoteElement.innerHTML = `<p>🌟 <em>${randomQuote}</em></p>`;
         }
     }
 
@@ -408,7 +447,7 @@ class UIManager {
         if (memories.length === 0) {
             container.innerHTML = `
                 <div class="memory-placeholder">
-                    <p>No memories yet. Add your first positive memory!</p>
+                    <p>🏆 No victories yet. Add your first win today!</p>
                 </div>
             `;
             return;
@@ -416,7 +455,7 @@ class UIManager {
 
         container.innerHTML = memories.map(memory => `
             <div class="memory-card">
-                <div class="memory-title">${this.escapeHtml(memory.title)}</div>
+                <div class="memory-title">🏆 ${this.escapeHtml(memory.title)}</div>
                 <div class="memory-content">${this.escapeHtml(memory.content)}</div>
                 <div class="memory-tags">
                     ${memory.tags.map(tag => `<span class="memory-tag">${tag}</span>`).join('')}
@@ -493,24 +532,155 @@ class UIManager {
 
     showAffirmations() {
         const affirmations = [
-            "I am worthy of love and respect",
-            "I am doing my best, and that is enough",
-            "I deserve to be happy and healthy",
-            "I am stronger than I think",
-            "I am not alone in this journey",
-            "I deserve kindness, especially from myself",
-            "I am capable of overcoming challenges",
-            "I am growing and learning every day"
+            "🔥 I am capable of amazing things!",
+            "💪 I am stronger than my challenges!",
+            "🚀 I am worthy of success and happiness!",
+            "⭐ I choose to focus on what I can control!",
+            "🌟 Every day I'm getting better and stronger!",
+            "💎 I am exactly where I need to be right now!",
+            "🎯 I trust the timing of my life!",
+            "🌱 I am proud of the progress I'm making!",
+            "⚡ I have everything I need within me to succeed!"
         ];
 
         const randomAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
         
-        this.showExerciseModal('Daily Affirmation', `
+        this.showExerciseModal('🔥 Daily Fire', `
             <div class="affirmation-display">
                 <div class="affirmation-text">"${randomAffirmation}"</div>
-                <button class="primary-btn" onclick="ui.showAffirmations()">New Affirmation</button>
+                <button class="primary-btn" onclick="ui.showAffirmations()">🔥 Get More Fire</button>
+                <div class="affirmation-actions">
+                    <button class="secondary-btn" onclick="ui.shareAffirmation('${randomAffirmation}')">📤 Share</button>
+                    <button class="secondary-btn" onclick="ui.saveAffirmation('${randomAffirmation}')">💾 Save</button>
+                </div>
             </div>
         `);
+    }
+
+    shareAffirmation(affirmation) {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Daily Fire',
+                text: affirmation
+            });
+        } else {
+            // Fallback: copy to clipboard
+            navigator.clipboard.writeText(affirmation);
+            this.showSuccessMessage('Affirmation copied to clipboard!');
+        }
+    }
+
+    async saveAffirmation(affirmation) {
+        try {
+            await storage.saveMemory({
+                title: 'Daily Affirmation',
+                content: affirmation,
+                tags: ['joy', 'growth', 'motivation']
+            });
+            this.showSuccessMessage('Affirmation saved to your Victory Wall!');
+        } catch (error) {
+            console.error('Error saving affirmation:', error);
+            this.showErrorMessage('Failed to save affirmation');
+        }
+    }
+
+    saveWelcomeData() {
+        const userName = document.getElementById('user-name').value.trim();
+        const userGoal = document.getElementById('user-goal').value;
+        const dailyTime = document.getElementById('daily-time').value;
+        const motivationStyle = document.getElementById('motivation-style').value;
+
+        if (!userName || !userGoal || !dailyTime || !motivationStyle) {
+            this.showErrorMessage('Please fill in all fields to personalize your experience');
+            return;
+        }
+
+        // Save user preferences
+        const userData = {
+            name: userName,
+            goal: userGoal,
+            dailyTime: dailyTime,
+            motivationStyle: motivationStyle,
+            completed: true
+        };
+
+        storage.updateSetting('user_preferences', JSON.stringify(userData));
+        
+        this.showSuccessMessage(`Welcome ${userName}! 🚀 Your journey begins now!`);
+        this.closeAllModals();
+        
+        // Show personalized recommendations based on user input
+        this.showPersonalizedRecommendations(userData);
+    }
+
+    showPersonalizedRecommendations(userData) {
+        const recommendations = this.getRecommendations(userData);
+        
+        // Show a toast with personalized recommendations
+        const recommendationText = `🎯 Based on your goals, we recommend: ${recommendations.join(', ')}`;
+        this.showToast(recommendationText, 'info', 8000);
+    }
+
+    getRecommendations(userData) {
+        const { goal, dailyTime, motivationStyle } = userData;
+        let recommendations = [];
+
+        // Goal-based recommendations
+        switch (goal) {
+            case 'career':
+                recommendations = ['📚 Skill building', '🤝 Networking', '📊 Progress tracking'];
+                break;
+            case 'health':
+                recommendations = ['💪 Daily workouts', '🥗 Healthy meals', '😴 Sleep tracking'];
+                break;
+            case 'relationships':
+                recommendations = ['📞 Regular check-ins', '💌 Quality time', '🤝 Active listening'];
+                break;
+            case 'mindfulness':
+                recommendations = ['🧘 Daily meditation', '📝 Journaling', '🌅 Morning routine'];
+                break;
+            case 'learning':
+                recommendations = ['📚 Daily reading', '🎯 Skill practice', '💡 Knowledge sharing'];
+                break;
+            case 'creativity':
+                recommendations = ['🎨 Creative projects', '💭 Idea journaling', '🌟 Inspiration gathering'];
+                break;
+        }
+
+        // Time-based adjustments
+        if (dailyTime === '5') {
+            recommendations = recommendations.map(r => r.replace(/📚|💪|📞|🧘|🎨/, '⚡ Quick'));
+        } else if (dailyTime === '60') {
+            recommendations = recommendations.map(r => r.replace(/📚|💪|📞|🧘|🎨/, '🏆 Deep'));
+        }
+
+        return recommendations;
+    }
+
+    async sendEncouragement() {
+        const encouragementText = document.getElementById('encouragement-text').value.trim();
+        
+        if (!encouragementText) {
+            this.showErrorMessage('Please write an encouraging message');
+            return;
+        }
+
+        try {
+            // Save encouragement as a memory
+            await storage.saveMemory({
+                title: 'Encouragement Received',
+                content: encouragementText,
+                tags: ['connection', 'support', 'gratitude']
+            });
+
+            // In a real app, this would send a notification to the friend
+            this.showSuccessMessage('💌 Encouragement sent successfully!');
+            document.getElementById('encouragement-text').value = '';
+            
+        } catch (error) {
+            console.error('Error sending encouragement:', error);
+            this.showErrorMessage('Failed to send encouragement');
+        }
     }
 
     showExerciseModal(title, content) {

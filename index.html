@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loneliness Companion</title>
-    <meta name="description" content="A privacy-first app to help build meaningful habits and reduce loneliness">
+    <title>Thrive Daily - Your Personal Growth Companion</title>
+    <meta name="description" content="A fun, motivating app to help you build awesome habits and live your best life">
     <meta name="theme-color" content="#6366f1">
     
     <!-- PWA Manifest -->
@@ -35,20 +35,21 @@
     <div id="app" class="app">
         <!-- Header -->
         <header class="header">
-            <h1 class="app-title">🤝 Loneliness Companion</h1>
+            <h1 class="app-title">🚀 Thrive Daily</h1>
             <div class="header-actions">
                 <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙️</button>
                 <button id="export-btn" class="icon-btn" aria-label="Export Data">💾</button>
+                <button id="progress-btn" class="icon-btn" aria-label="View Progress">📊</button>
             </div>
         </header>
 
         <!-- Navigation -->
         <nav class="nav-tabs">
-            <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
-            <button class="nav-tab" data-tab="activities">Activities</button>
-            <button class="nav-tab" data-tab="mood">Mood</button>
-            <button class="nav-tab" data-tab="memories">Memories</button>
-            <button class="nav-tab" data-tab="support">Support</button>
+            <button class="nav-tab active" data-tab="dashboard">🏠 Dashboard</button>
+            <button class="nav-tab" data-tab="activities">⚡ Activities</button>
+            <button class="nav-tab" data-tab="mood">😊 Mood</button>
+            <button class="nav-tab" data-tab="memories">🌟 Memories</button>
+            <button class="nav-tab" data-tab="support">💪 Support</button>
         </nav>
 
         <!-- Main Content -->
@@ -57,19 +58,19 @@
             <div id="dashboard-tab" class="tab-content active">
                 <div class="dashboard-grid">
                     <div class="card">
-                        <h3>📊 Today's Progress</h3>
+                        <h3>� Today's Progress</h3>
                         <div class="progress-stats">
                             <div class="stat">
                                 <span class="stat-value" id="streak-count">0</span>
-                                <span class="stat-label">Day Streak</span>
+                                <span class="stat-label">🔥 Day Streak</span>
                             </div>
                             <div class="stat">
                                 <span class="stat-value" id="activities-today">0</span>
-                                <span class="stat-label">Activities</span>
+                                <span class="stat-label">⚡ Activities</span>
                             </div>
                             <div class="stat">
                                 <span class="stat-value" id="mood-today">-</span>
-                                <span class="stat-label">Mood</span>
+                                <span class="stat-label">😊 Mood</span>
                             </div>
                         </div>
                     </div>
@@ -77,9 +78,9 @@
                     <div class="card">
                         <h3>🎯 Quick Actions</h3>
                         <div class="quick-actions">
-                            <button id="log-mood-btn" class="action-btn">Log Mood</button>
-                            <button id="add-activity-btn" class="action-btn">Add Activity</button>
-                            <button id="memory-btn" class="action-btn">Add Memory</button>
+                            <button id="log-mood-btn" class="action-btn">😊 Log Mood</button>
+                            <button id="add-activity-btn" class="action-btn">🏃 Add Activity</button>
+                            <button id="memory-btn" class="action-btn">💭 Add Memory</button>
                         </div>
                     </div>
 
@@ -91,9 +92,9 @@
                     </div>
 
                     <div class="card">
-                        <h3>💭 Recent Memories</h3>
+                        <h3>💭 Recent Wins</h3>
                         <div id="recent-memories" class="memories-list">
-                            <p>No memories yet. Start adding some!</p>
+                            <p>No wins yet. Start adding some!</p>
                         </div>
                     </div>
                 </div>
@@ -102,37 +103,51 @@
             <!-- Activities Tab -->
             <div id="activities-tab" class="tab-content">
                 <div class="section-header">
-                    <h2>Activity Tracking</h2>
-                    <button id="add-activity-modal-btn" class="primary-btn">+ Add Activity</button>
+                    <h2>🚀 Daily Power-Ups</h2>
+                    <button id="add-activity-modal-btn" class="primary-btn">+ Add Power-Up</button>
                 </div>
                 
                 <div class="activities-grid">
-                    <div class="activity-card" data-activity="exercise">
-                        <div class="activity-icon">🏃</div>
-                        <h3>Exercise</h3>
-                        <p>Physical activity for 30 minutes</p>
-                        <button class="complete-btn" data-activity="exercise">Mark Complete</button>
+                    <div class="activity-card" data-activity="morning-routine">
+                        <div class="activity-icon">�</div>
+                        <h3>Morning Power-Up</h3>
+                        <p>Start your day with intention and energy</p>
+                        <button class="complete-btn" data-activity="morning-routine">Complete ✅</button>
                     </div>
                     
-                    <div class="activity-card" data-activity="social">
-                        <div class="activity-icon">👥</div>
-                        <h3>Social Connection</h3>
-                        <p>Connect with someone today</p>
-                        <button class="complete-btn" data-activity="social">Mark Complete</button>
+                    <div class="activity-card" data-activity="connection">
+                        <div class="activity-icon">🤝</div>
+                        <h3>Connect & Share</h3>
+                        <p>Reach out to someone meaningful today</p>
+                        <button class="complete-btn" data-activity="connection">Complete ✅</button>
+                    </div>
+                    
+                    <div class="activity-card" data-activity="move-body">
+                        <div class="activity-icon">�</div>
+                        <h3>Move Your Body</h3>
+                        <p>30 minutes of physical activity</p>
+                        <button class="complete-btn" data-activity="move-body">Complete ✅</button>
+                    </div>
+                    
+                    <div class="activity-card" data-activity="learn-grow">
+                        <div class="activity-icon">🧠</div>
+                        <h3>Learn & Grow</h3>
+                        <p>15 minutes of learning or skill-building</p>
+                        <button class="complete-btn" data-activity="learn-grow">Complete ✅</button>
                     </div>
                     
                     <div class="activity-card" data-activity="mindfulness">
                         <div class="activity-icon">🧘</div>
-                        <h3>Mindfulness</h3>
-                        <p>10 minutes of meditation</p>
-                        <button class="complete-btn" data-activity="mindfulness">Mark Complete</button>
+                        <h3>Mindful Moment</h3>
+                        <p>5 minutes of meditation or reflection</p>
+                        <button class="complete-btn" data-activity="mindfulness">Complete ✅</button>
                     </div>
                     
-                    <div class="activity-card" data-activity="hobby">
-                        <div class="activity-icon">🎨</div>
-                        <h3>Hobby Time</h3>
-                        <p>Engage in a favorite activity</p>
-                        <button class="complete-btn" data-activity="hobby">Mark Complete</button>
+                    <div class="activity-card" data-activity="gratitude">
+                        <div class="activity-icon">🙏</div>
+                        <h3>Gratitude Practice</h3>
+                        <p>Write down 3 things you're grateful for</p>
+                        <button class="complete-btn" data-activity="gratitude">Complete ✅</button>
                     </div>
                 </div>
 
@@ -151,16 +166,20 @@
                 </div>
                 
                 <div class="mood-logger">
-                    <h3>How are you feeling today?</h3>
+                    <h3>😊 How are you feeling today?</h3>
                     <div class="mood-selector">
-                        <button class="mood-btn" data-mood="1">😢</button>
-                        <button class="mood-btn" data-mood="2">😔</button>
-                        <button class="mood-btn" data-mood="3">😐</button>
-                        <button class="mood-btn" data-mood="4">🙂</button>
-                        <button class="mood-btn" data-mood="5">😊</button>
+                        <button class="mood-btn" data-mood="1" title="Struggling">�</button>
+                        <button class="mood-btn" data-mood="2" title="Low">�</button>
+                        <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+                        <button class="mood-btn" data-mood="4" title="Good">🙂</button>
+                        <button class="mood-btn" data-mood="5" title="Amazing">🤩</button>
                     </div>
-                    <textarea id="mood-note" placeholder="Add a note about your day (optional)"></textarea>
-                    <button id="save-mood-btn" class="primary-btn">Save Mood</button>
+                    <textarea id="mood-note" placeholder="What's on your mind today? (Optional - your thoughts matter!)"></textarea>
+                    <button id="save-mood-btn" class="primary-btn">💾 Save Mood</button>
+                    
+                    <div class="daily-quote" id="daily-quote">
+                        <p>🌟 <em>Loading today's motivation...</em></p>
+                    </div>
                 </div>
 
                 <div class="mood-history">
@@ -177,13 +196,13 @@
             <!-- Memories Tab -->
             <div id="memories-tab" class="tab-content">
                 <div class="section-header">
-                    <h2>Memory Wall</h2>
-                    <button id="add-memory-modal-btn" class="primary-btn">+ Add Memory</button>
+                    <h2>🌟 Victory Wall</h2>
+                    <button id="add-memory-modal-btn" class="primary-btn">+ Add Victory</button>
                 </div>
                 
                 <div id="memories-grid" class="memories-grid">
                     <div class="memory-placeholder">
-                        <p>No memories yet. Add your first positive memory!</p>
+                        <p>🏆 No victories yet. Add your first win today!</p>
                     </div>
                 </div>
             </div>
@@ -191,46 +210,46 @@
             <!-- Support Tab -->
             <div id="support-tab" class="tab-content">
                 <div class="section-header">
-                    <h2>Crisis Support</h2>
+                    <h2>💪 Your Support System</h2>
                 </div>
                 
                 <div class="support-grid">
                     <div class="support-card urgent">
-                        <h3>🆘 Emergency Support</h3>
-                        <p>If you're in immediate crisis, please reach out:</p>
+                        <h3>🆘 Need Immediate Support?</h3>
+                        <p>It's strong to ask for help. Reach out anytime:</p>
                         <div class="helpline-list">
                             <a href="tel:9152987821" class="helpline-btn">
                                 <span class="helpline-name">iCall (Tata Institute)</span>
-                                <span class="helpline-number">9152987821</span>
+                                <span class="helpline-number">📞 9152987821</span>
                             </a>
                             <a href="tel:18602662345" class="helpline-btn">
                                 <span class="helpline-name">Vandrevala Foundation</span>
-                                <span class="helpline-number">18602662345</span>
+                                <span class="helpline-number">📞 18602662345</span>
                             </a>
                             <a href="tel:04612345678" class="helpline-btn">
                                 <span class="helpline-name">Chennai Mental Health</span>
-                                <span class="helpline-number">04612345678</span>
+                                <span class="helpline-number">📞 04612345678</span>
                             </a>
                         </div>
                     </div>
 
                     <div class="support-card">
-                        <h3>🌱 Self-Help Resources</h3>
+                        <h3>🌱 Quick Power Tools</h3>
                         <div class="resource-list">
                             <div class="resource-item">
-                                <h4>Breathing Exercise</h4>
-                                <p>4-7-8 breathing technique for anxiety</p>
-                                <button class="resource-btn" data-resource="breathing">Start Exercise</button>
+                                <h4>🧘 Breathing Reset</h4>
+                                <p>4-7-8 technique to calm your mind instantly</p>
+                                <button class="resource-btn" data-resource="breathing">Start Now</button>
                             </div>
                             <div class="resource-item">
-                                <h4>Grounding Technique</h4>
-                                <p>5-4-3-2-1 grounding method</p>
-                                <button class="resource-btn" data-resource="grounding">Start Exercise</button>
+                                <h4>🎯 Grounding Exercise</h4>
+                                <p>5-4-3-2-1 method to stay present</p>
+                                <button class="resource-btn" data-resource="grounding">Start Now</button>
                             </div>
                             <div class="resource-item">
-                                <h4>Positive Affirmations</h4>
-                                <p>Daily affirmations for self-worth</p>
-                                <button class="resource-btn" data-resource="affirmations">View Affirmations</button>
+                                <h4>🔥 Daily Fire</h4>
+                                <p>Motivational quotes to boost your energy</p>
+                                <button class="resource-btn" data-resource="affirmations">Get Fired Up</button>
                             </div>
                         </div>
                     </div>
@@ -241,51 +260,167 @@
 
     <!-- Modals -->
     <div id="modal-overlay" class="modal-overlay hidden">
-        <!-- Add Activity Modal -->
-        <div id="activity-modal" class="modal hidden">
+        <!-- Progress Modal -->
+        <div id="progress-modal" class="modal hidden">
             <div class="modal-header">
-                <h3>Add Custom Activity</h3>
+                <h3>📊 Friend's Progress Dashboard</h3>
                 <button class="close-modal">×</button>
             </div>
             <div class="modal-body">
-                <input type="text" id="activity-name" placeholder="Activity name">
-                <textarea id="activity-description" placeholder="Description"></textarea>
+                <div class="progress-overview">
+                    <div class="progress-stats-grid">
+                        <div class="progress-stat">
+                            <span class="progress-value" id="total-streak">0</span>
+                            <span class="progress-label">🔥 Current Streak</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="progress-value" id="total-activities">0</span>
+                            <span class="progress-label">⚡ Activities Done</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="progress-value" id="total-moods">0</span>
+                            <span class="progress-label">😊 Moods Logged</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="progress-value" id="total-victories">0</span>
+                            <span class="progress-label">🏆 Victories</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h4>📈 Recent Activity</h4>
+                    <div id="progress-activity-list" class="progress-list">
+                        <p>Loading recent activity...</p>
+                    </div>
+                </div>
+                
+                <div class="encouragement-note">
+                    <h4>🌟 Encouragement Message</h4>
+                    <textarea id="encouragement-text" placeholder="Write an encouraging message for your friend..." rows="3"></textarea>
+                    <button id="send-encouragement-btn" class="primary-btn">💌 Send Encouragement</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn close-modal">Close</button>
+            </div>
+        </div>
+
+        <!-- Welcome Modal -->
+        <div id="welcome-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>🚀 Welcome to Thrive Daily!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="welcome-content">
+                    <div class="welcome-emoji">🌟</div>
+                    <h4>Let's Make This Awesome!</h4>
+                    <p>This is your personal growth companion - designed to help you build amazing habits and live your best life!</p>
+                    
+                    <div class="personalization-form">
+                        <h5>🎯 Let's personalize your experience:</h5>
+                        
+                        <div class="form-group">
+                            <label for="user-name">What should we call you?</label>
+                            <input type="text" id="user-name" placeholder="Your name or nickname">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="user-goal">What's your main focus right now?</label>
+                            <select id="user-goal">
+                                <option value="">Choose your focus...</option>
+                                <option value="career">🚀 Career Growth</option>
+                                <option value="health">💪 Health & Fitness</option>
+                                <option value="relationships">🤝 Relationships</option>
+                                <option value="mindfulness">🧘 Mental Clarity</option>
+                                <option value="learning">🧠 Skills & Learning</option>
+                                <option value="creativity">🎨 Creativity</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="daily-time">How much time can you commit daily?</label>
+                            <select id="daily-time">
+                                <option value="">Choose time...</option>
+                                <option value="5">⚡ 5 minutes (Quick wins)</option>
+                                <option value="15">🔥 15 minutes (Power sessions)</option>
+                                <option value="30">💪 30 minutes (Deep work)</option>
+                                <option value="60">🏆 60 minutes (Full commitment)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="motivation-style">What motivates you most?</label>
+                            <select id="motivation-style">
+                                <option value="">Choose your style...</option>
+                                <option value="achievements">🏆 Achievements & Progress</option>
+                                <option value="competition">⚔️ Competition & Challenges</option>
+                                <option value="community">🤝 Community & Connection</option>
+                                <option value="growth">🌱 Personal Growth</option>
+                                <option value="impact">🌍 Making an Impact</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-message">
+                        <p><strong>💡 Pro Tip:</strong> Start small, stay consistent. Every small win builds momentum!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="start-journey-btn" class="primary-btn">🚀 Start My Journey</button>
+            </div>
+        </div>
+
+        <!-- Add Activity Modal -->
+        <div id="activity-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>➕ Add Custom Power-Up</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="activity-name" placeholder="Power-Up name">
+                <textarea id="activity-description" placeholder="Describe this power-up..."></textarea>
                 <select id="activity-category">
-                    <option value="exercise">Exercise</option>
-                    <option value="social">Social</option>
-                    <option value="mindfulness">Mindfulness</option>
-                    <option value="hobby">Hobby</option>
-                    <option value="other">Other</option>
+                    <option value="morning-routine">🌅 Morning Routine</option>
+                    <option value="connection">🤝 Connection</option>
+                    <option value="move-body">💪 Physical Activity</option>
+                    <option value="learn-grow">🧠 Learning</option>
+                    <option value="mindfulness">🧘 Mindfulness</option>
+                    <option value="gratitude">🙏 Gratitude</option>
+                    <option value="other">⭐ Other</option>
                 </select>
             </div>
             <div class="modal-footer">
                 <button class="secondary-btn cancel-btn">Cancel</button>
-                <button class="primary-btn save-activity-btn">Save Activity</button>
+                <button class="primary-btn save-activity-btn">💾 Save Power-Up</button>
             </div>
         </div>
 
         <!-- Add Memory Modal -->
         <div id="memory-modal" class="modal hidden">
             <div class="modal-header">
-                <h3>Add Memory</h3>
+                <h3>🏆 Add Your Victory</h3>
                 <button class="close-modal">×</button>
             </div>
             <div class="modal-body">
-                <input type="text" id="memory-title" placeholder="Memory title">
-                <textarea id="memory-content" placeholder="Describe this positive memory"></textarea>
+                <input type="text" id="memory-title" placeholder="What did you accomplish?">
+                <textarea id="memory-content" placeholder="Tell us about your win - big or small, it matters!"></textarea>
                 <div class="memory-tags">
-                    <label>Tags:</label>
+                    <label>🏷️ Tags:</label>
                     <div class="tag-options">
-                        <label><input type="checkbox" value="achievement"> Achievement</label>
-                        <label><input type="checkbox" value="social"> Social</label>
-                        <label><input type="checkbox" value="gratitude"> Gratitude</label>
-                        <label><input type="checkbox" value="joy"> Joy</label>
+                        <label><input type="checkbox" value="achievement"> 🏆 Achievement</label>
+                        <label><input type="checkbox" value="connection"> 🤝 Connection</label>
+                        <label><input type="checkbox" value="gratitude"> 🙏 Gratitude</label>
+                        <label><input type="checkbox" value="growth"> 🌱 Growth</label>
+                        <label><input type="checkbox" value="courage"> 💪 Courage</label>
+                        <label><input type="checkbox" value="joy"> 😊 Joy</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button class="secondary-btn cancel-btn">Cancel</button>
-                <button class="primary-btn save-memory-btn">Save Memory</button>
+                <button class="primary-btn save-memory-btn">🏆 Save Victory</button>
             </div>
         </div>
 

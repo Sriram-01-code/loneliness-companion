@@ -385,8 +385,20 @@ class LonelinessCompanionApp {
     async showWelcomeIfNeeded() {
         try {
             const settings = await storage.getAllSettings();
+            const userPrefs = settings.user_preferences ? JSON.parse(settings.user_preferences) : null;
             const firstVisit = settings.first_visit;
             
+            if (firstVisit && !userPrefs) {
+                this.showWelcomeMessage();
+            } else if (userPrefs) {
+                // Show personalized welcome back
+                const userName = userPrefs.name;
+                if (userName) {
+                    this.showPersonalizedWelcome(userName);
+                }
+            }
+            
+            // Show encouragement after 7 days
             if (firstVisit) {
                 const visitDate = new Date(firstVisit);
                 const today = new Date();
@@ -415,35 +427,62 @@ class LonelinessCompanionApp {
         welcomeDiv.className = 'welcome-modal';
         welcomeDiv.innerHTML = `
             <div class="welcome-content">
-                <h2>🤝 Welcome to Loneliness Companion!</h2>
-                <p>This app is here to help you build meaningful habits and reduce loneliness.</p>
+                <h2>🚀 Welcome to Thrive Daily!</h2>
+                <p>This is your personal growth companion - designed to help you build amazing habits and live your best life!</p>
                 <div class="welcome-features">
                     <h3>Getting Started:</h3>
                     <ul>
-                        <li>📊 Track your daily mood</li>
-                        <li>🎯 Complete activities to build streaks</li>
-                        <li>💭 Save positive memories</li>
-                        <li>🔔 Receive gentle reminders</li>
-                        <li>🆘 Access support when needed</li>
+                        <li>📊 Track your daily mood and progress</li>
+                        <li>⚡ Complete power-ups to build streaks</li>
+                        <li>🏆 Save your victories and wins</li>
+                        <li>🔔 Receive motivating reminders</li>
+                        <li>💪 Access support when needed</li>
                     </ul>
                 </div>
                 <p>All your data is stored privately and locally on your device.</p>
-                <button class="primary-btn" onclick="this.parentElement.parentElement.remove()">Get Started</button>
+                <button class="primary-btn" onclick="app.closeWelcomeModal()">Let's Get Started! 🚀</button>
             </div>
         `;
         
         document.body.appendChild(welcomeDiv);
     }
 
-    showWeekEncouragement() {
-        if (typeof ui !== 'undefined') {
-            ui.showSuccessMessage('🎉 One week of progress! Keep up the great work!');
-        }
+    showPersonalizedWelcome(userName) {
+        const welcomeDiv = document.createElement('div');
+        welcomeDiv.className = 'welcome-modal';
+        welcomeDiv.innerHTML = `
+            <div class="welcome-content">
+                <h2>👋 Welcome back, ${userName}!</h2>
+                <p>Ready to continue your amazing journey today?</p>
+                <div class="daily-motivation">
+                    <h3>🔥 Today's Fire</h3>
+                    <p>${this.getDailyMotivation()}</p>
+                </div>
+                <button class="primary-btn" onclick="app.closeWelcomeModal()">Let's Go! 💪</button>
+            </div>
+        `;
+        
+        document.body.appendChild(welcomeDiv);
     }
 
-    showMonthMilestone() {
-        if (typeof ui !== 'undefined') {
-            ui.showSuccessMessage('🏆 One month milestone! You\'re building lasting habits!');
+    getDailyMotivation() {
+        const motivations = [
+            "Today is your opportunity to build your tomorrow!",
+            "Your future is created by what you do today, not tomorrow!",
+            "Small steps daily lead to big changes yearly!",
+            "You're exactly where you need to be to start!",
+            "Progress, not perfection, is the goal today!",
+            "Your consistency is your superpower!",
+            "Every expert was once a beginner. Keep going!",
+            "Trust the process and enjoy the journey!"
+        ];
+        return motivations[Math.floor(Math.random() * motivations.length)];
+    }
+
+    closeWelcomeModal() {
+        const welcomeModal = document.querySelector('.welcome-modal');
+        if (welcomeModal) {
+            welcomeModal.remove();
         }
     }
 
